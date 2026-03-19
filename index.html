@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WorldFlag</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌍</span>
+      <span class="brand-title">WorldFlag</span>
+    </div>
+    <nav class="lang" aria-label="Language">
+      <button class="lang-btn" data-lang="fr" title="Français">FR</button>
+      <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
+      <button class="lang-btn" data-lang="en" title="English">EN</button>
+    </nav>
+  </header>
+
+  <main class="container" id="app" aria-live="polite">
+    <section class="view" id="view-home">
+      <h1 data-i18n="home_title">Choose a mode</h1>
+      <div class="grid">
+        <article class="card">
+          <h2 data-i18n="learn_title">Learn</h2>
+          <p class="muted" data-i18n="learn_desc">All countries, no timer, random order.</p>
+          <button class="primary" id="go-learn" data-i18n="start">Start</button>
+        </article>
+        <article class="card">
+          <h2 data-i18n="quiz_title">Quiz</h2>
+          <p class="muted" data-i18n="quiz_desc">100 random countries in 15 minutes.</p>
+          <button class="primary" id="go-quiz" data-i18n="start">Start</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-learn" hidden>
+      <div class="bar">
+        <button class="ghost" id="back-home-1" data-i18n="back">← Back</button>
+        <div class="pill" id="learn-progress">0/0</div>
+      </div>
+      <div class="flag-wrap gradient-frame"><img id="learn-flag" class="flag" alt="" /></div>
+      <div class="qa">
+        <label class="label" for="learn-input" data-i18n="type_country">Type the country:</label>
+        <div class="row">
+          <input id="learn-input" class="input" autocomplete="off" spellcheck="false" />
+          <button class="primary" id="learn-check" data-i18n="check">Check</button>
+        </div>
+        <div id="learn-feedback" class="feedback" aria-live="polite"></div>
+        <button class="primary" id="learn-next" data-i18n="next" disabled>Next</button>
+      </div>
+      <section class="results" id="learn-results" hidden>
+        <h2 data-i18n="results">Results</h2>
+        <p id="learn-score"></p>
+        <button class="primary" id="learn-restart" data-i18n="restart">Restart</button>
+      </section>
+    </section>
+
+    <section class="view" id="view-quiz" hidden>
+      <div class="bar">
+        <button class="ghost" id="back-home-2" data-i18n="back">← Back</button>
+        <div class="pill" id="quiz-timer">15:00</div>
+        <div class="pill" id="quiz-progress">0/100</div>
+      </div>
+      <div class="flag-wrap gradient-frame"><img id="quiz-flag" class="flag" alt="" /></div>
+      <div class="qa">
+        <label class="label" for="quiz-input" data-i18n="type_country">Type the country:</label>
+        <div class="row">
+          <input id="quiz-input" class="input" autocomplete="off" spellcheck="false" />
+          <button class="primary" id="quiz-check" data-i18n="check">Check</button>
+        </div>
+        <div id="quiz-feedback" class="feedback" aria-live="polite"></div>
+        <button class="primary" id="quiz-next" data-i18n="next" disabled>Next</button>
+      </div>
+      <section class="results" id="quiz-results" hidden>
+        <h2 data-i18n="results">Results</h2>
+        <p id="quiz-score"></p>
+        <p id="quiz-faults"></p>
+        <button class="primary" id="quiz-restart" data-i18n="restart">Restart</button>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="muted">WorldFlag • GitHub Pages • <span data-i18n="contact_note">in case of problem or advice</span> <a href="mailto:Simon.bielmann@stud.sekhausen.ch">Simon.bielmann@stud.sekhausen.ch</a></span>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
